@@ -23,6 +23,8 @@ const pageTitles: Record<string, string> = {
   '/practice/task-01': 'Задание 1 — Мой Сосновый Бор',
   '/practice/task-02': 'Задание 2. Рисунок CSS — Мой Сосновый Бор',
   '/practice/task-03': 'Задание 3. Flexbox — Мой Сосновый Бор',
+  '/practice/task-04': 'Задание 4. DOM — Мой Сосновый Бор',
+  '/practice/task-05': 'Задание 5. Соберите лису — Мой Сосновый Бор',
 };
 
 export function AppLayout() {
