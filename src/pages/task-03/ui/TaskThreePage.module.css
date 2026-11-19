@@ -2,6 +2,10 @@
   margin-top: 2rem;
 }
 
+.demo {
+  transform: scale(0.3);
+}
+
 .description {
   max-width: 42rem;
 }

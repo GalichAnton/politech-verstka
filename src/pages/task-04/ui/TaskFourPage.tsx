@@ -118,43 +118,43 @@ export function TaskFourPage() {
             <div className="phrase-output" id="rand" />
             <p className="empty-state">Первый абзац получит номер n=0.</p>
           </section>
-        </div>
 
-        <aside className="example" aria-labelledby="list-title" data-example="list">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Способ 03 · aside</p>
-              <h2 id="list-title">Вложенный список</h2>
+          <section className="example" aria-labelledby="list-title" data-example="list">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Способ 03 · aside</p>
+                <h2 id="list-title">Вложенный список</h2>
+              </div>
+              <output className="counter" aria-live="polite" aria-atomic="true">
+                Добавлено 0 из 4
+              </output>
             </div>
-            <output className="counter" aria-live="polite" aria-atomic="true">
-              Добавлено 0 из 4
-            </output>
-          </div>
-          <p>Нумерованный список: высказывание с переводом на втором уровне.</p>
-          <div className="actions">
-            <button type="button" data-action="create" aria-label="Создать пункт списка">
-              Создать
-            </button>
-            <button
-              className="secondary"
-              type="button"
-              data-action="repaint"
-              aria-label="Перекрасить чётные пункты списка"
-            >
-              Перекрасить
-            </button>
-            <button
-              className="text-button"
-              type="button"
-              data-action="reset"
-              aria-label="Начать список заново"
-            >
-              Заново
-            </button>
-          </div>
-          <ol className="phrase-output nested-list" id="phrases-list" />
-          <p className="empty-state">Нажмите «Создать», чтобы начать список.</p>
-        </aside>
+            <p>Нумерованный список: высказывание с переводом на втором уровне.</p>
+            <div className="actions">
+              <button type="button" data-action="create" aria-label="Создать пункт списка">
+                Создать
+              </button>
+              <button
+                className="secondary"
+                type="button"
+                data-action="repaint"
+                aria-label="Перекрасить чётные пункты списка"
+              >
+                Перекрасить
+              </button>
+              <button
+                className="text-button"
+                type="button"
+                data-action="reset"
+                aria-label="Начать список заново"
+              >
+                Заново
+              </button>
+            </div>
+            <ol className="phrase-output nested-list" id="phrases-list" />
+            <p className="empty-state">Нажмите «Создать», чтобы начать список.</p>
+          </section>
+        </div>
       </div>
       <p className="footnote">
         Примеры независимы. «Заново» очищает выбранный пример и возвращает все четыре фразы.
