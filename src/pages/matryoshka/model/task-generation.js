@@ -1,4 +1,4 @@
-export const taskGenerationAttempts = 5;
+export { taskGenerationAttempts } from './constants.js';
 
 export function pick(items, random) {
   return items[Math.floor(random() * items.length)];

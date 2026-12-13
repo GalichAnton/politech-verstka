@@ -6,24 +6,37 @@ import { PageIntro } from '@shared/ui/page-intro';
 import { formatActiveTime } from '../model/active-clock.js';
 import type { Campaign, ExerciseId, ExerciseResult } from '../model/campaign.js';
 import {
-  campaignLength,
-  campaignOrder,
-  campaignPhase,
   campaignReducer,
   campaignTotals,
   createCampaign,
   isNestingExercise,
-  maxCampaignScore,
   nextTrainingExercise,
-  trainingOrder,
 } from '../model/campaign.js';
+import {
+  campaignPhase,
+  campaignScreens,
+  maxPlayerNameLength,
+  pointsPerError,
+  pointsPerExercise,
+  resultsStorageKey,
+} from '../model/constants.js';
+import {
+  campaignLength,
+  campaignOrder,
+  maxCampaignScore,
+  nestingLesson,
+  nestingLevels,
+  selectionLesson,
+  selectionLevels,
+  trainingOrder,
+  trainingSections,
+} from '../model/exercise-config.js';
 import type { NestingResult, NestingTask } from '../model/nesting.js';
-import { generateNestingTask, nestingLevels } from '../model/nesting.js';
+import { generateNestingTask } from '../model/nesting.js';
 import type { ProfileSession } from '../model/profiles.js';
 import {
   chooseProfile,
   enterProfile,
-  maxPlayerNameLength,
   readProfileSession,
   saveProfileSession,
 } from '../model/profiles.js';
@@ -34,13 +47,11 @@ import {
   readCampaignProgress,
   readResults,
   restoreCampaign,
-  resultsStorageKey,
   saveCampaignProgress,
   saveCompletedCampaign,
 } from '../model/results.js';
-import { exerciseCriterion, pointsPerError, pointsPerExercise } from '../model/rules.js';
 import type { SelectionResult, SelectionTask } from '../model/selection.js';
-import { generateSelectionTask, selectionLevels } from '../model/selection.js';
+import { generateSelectionTask } from '../model/selection.js';
 import { CampaignSummary } from './CampaignSummary';
 import { DollPicture } from './DollPicture';
 import { Leaderboard } from './Leaderboard';
@@ -63,46 +74,6 @@ type Screen =
   | 'summary'
   | 'ranking'
   | 'savedResult';
-const campaignScreens = {
-  [campaignPhase.lesson]: 'lesson',
-  [campaignPhase.playing]: 'game',
-  [campaignPhase.result]: 'result',
-  [campaignPhase.complete]: 'summary',
-} as const;
-const trainingSections = [
-  {
-    title: 'Найди матрёшек',
-    description: 'Выбор по цвету, платочку и имени.',
-    ids: trainingOrder.find,
-  },
-  {
-    title: 'Поймай нужную',
-    description: 'Поиск подходящих движущихся фигур.',
-    ids: trainingOrder.catch,
-  },
-  {
-    title: 'Собери матрёшку',
-    description: 'Всегда три подходящие матрёшки и два вложения.',
-    ids: trainingOrder.nest,
-  },
-];
-const selectionLesson = {
-  [exerciseCriterion.color]: 'Смотри на цвет сарафана. Платочки и имена могут быть разными.',
-  [exerciseCriterion.pattern]:
-    'Смотри на узор платочка: горошек, полоску, клетку или цветочек. Цвет сарафана не влияет на ответ.',
-  [exerciseCriterion.colorAndPattern]:
-    'Проверь сразу два признака: цвет сарафана и узор платочка. Совпадения только одного признака недостаточно.',
-  [exerciseCriterion.nameAndColor]:
-    'Проверь сразу два признака: первую букву имени и цвет сарафана. Совпадения только одного признака недостаточно.',
-};
-const nestingLesson = {
-  [exerciseCriterion.size]:
-    'Собери все три фигуры по размеру. Цвета, платочки и имена могут быть разными.',
-  [exerciseCriterion.color]:
-    'Выбери три матрёшки заданного цвета сарафана и собери их по размеру. Две фигуры другого цвета оставь снаружи.',
-  [exerciseCriterion.pattern]:
-    'Выбери три матрёшки с заданным узором платочка и собери их по размеру. Две фигуры с другим узором оставь снаружи.',
-};
 
 function findProgress(profileId: string | null, archive: ResultsSession) {
   const progress = profileId ? readCampaignProgress(profileId) : null;

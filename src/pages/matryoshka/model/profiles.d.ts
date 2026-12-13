@@ -4,7 +4,7 @@ export type ProfileSession = {
   activeProfileId: string | null;
   storageStatus: 'ready' | 'unavailable' | 'invalid';
 };
-export const maxPlayerNameLength: number;
+export { maxPlayerNameLength, profileStorageKey } from './constants.js';
 export function readProfileSession(): ProfileSession;
 export function enterProfile(
   session: ProfileSession,

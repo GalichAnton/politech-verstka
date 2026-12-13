@@ -1,94 +1,23 @@
-import { exerciseCriterion, scoreExercise } from './rules.js';
 import {
-  pick,
-  pickOtherId,
-  shuffled,
+  dollScales,
+  exerciseCriterion,
+  selectionColors,
+  selectionNames,
+  selectionPatterns,
+  selectionStatus,
   taskGenerationAttempts,
-  taskSignature,
-} from './task-generation.js';
+} from './constants.js';
+import { selectionLevels } from './exercise-config.js';
+import { scoreExercise } from './rules.js';
+import { pick, pickOtherId, shuffled, taskSignature } from './task-generation.js';
 
-export const selectionColors = [
-  { id: 'red', label: 'Красный', phrase: 'красном', value: '#c05245' },
-  { id: 'blue', label: 'Синий', phrase: 'синем', value: '#326b9d' },
-  { id: 'green', label: 'Зелёный', phrase: 'зелёном', value: '#448477' },
-  { id: 'yellow', label: 'Жёлтый', phrase: 'жёлтом', value: '#c8a02a' },
-  { id: 'purple', label: 'Фиолетовый', phrase: 'фиолетовом', value: '#76569d' },
-  { id: 'orange', label: 'Оранжевый', phrase: 'оранжевом', value: '#c76827' },
-];
-export const selectionPatterns = [
-  { id: 'dots', label: 'В горошек' },
-  { id: 'stripes', label: 'В полоску' },
-  { id: 'checks', label: 'В клетку' },
-  { id: 'flowers', label: 'В цветочек' },
-];
-export const selectionNames = [
-  ['Аня', 'Алла', 'Ася', 'Арина'],
-  ['Вера', 'Валя', 'Варя', 'Вика'],
-  ['Даша', 'Дина', 'Дора', 'Диана'],
-  ['Лена', 'Лиза', 'Лада', 'Лилия'],
-  ['Маша', 'Мила', 'Майя', 'Марина'],
-  ['Соня', 'Света', 'Саша', 'Снежана'],
-];
-export const selectionLevels = {
-  1.1: {
-    id: '1.1',
-    title: 'Цвет сарафана',
-    criterion: exerciseCriterion.color,
-    total: 6,
-    required: 2,
-    seconds: 40,
-  },
-  1.2: {
-    id: '1.2',
-    title: 'Узор платочка',
-    criterion: exerciseCriterion.pattern,
-    total: 8,
-    required: 3,
-    seconds: 50,
-  },
-  1.3: {
-    id: '1.3',
-    title: 'Имя и цвет',
-    criterion: exerciseCriterion.nameAndColor,
-    total: 10,
-    required: 3,
-    seconds: 60,
-  },
-  2.1: {
-    id: '2.1',
-    title: 'Цвет сарафана',
-    criterion: exerciseCriterion.color,
-    total: 6,
-    required: 2,
-    seconds: 45,
-    travel: [8, 10],
-  },
-  2.2: {
-    id: '2.2',
-    title: 'Узор платочка',
-    criterion: exerciseCriterion.pattern,
-    total: 8,
-    required: 3,
-    seconds: 55,
-    travel: [6, 8],
-  },
-  2.3: {
-    id: '2.3',
-    title: 'Цвет и платочек',
-    criterion: exerciseCriterion.colorAndPattern,
-    total: 10,
-    required: 4,
-    seconds: 65,
-    travel: [4, 6],
-  },
-};
-
-const dollScales = [0.92, 1, 1.08];
-export const selectionStatus = Object.freeze({
-  playing: 'playing',
-  won: 'won',
-  timeout: 'timeout',
-});
+export {
+  selectionColors,
+  selectionNames,
+  selectionPatterns,
+  selectionStatus,
+} from './constants.js';
+export { selectionLevels } from './exercise-config.js';
 
 export function matchesSelection(doll, task) {
   return (

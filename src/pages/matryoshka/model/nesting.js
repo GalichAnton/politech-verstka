@@ -1,56 +1,15 @@
-import { exerciseCriterion, scoreExercise } from './rules.js';
-import { selectionColors, selectionNames, selectionPatterns } from './selection.js';
 import {
-  pick,
-  pickOtherId,
-  shuffled,
+  exerciseCriterion,
+  selectionColors,
+  selectionNames,
+  selectionPatterns,
   taskGenerationAttempts,
-  taskSignature,
-} from './task-generation.js';
+} from './constants.js';
+import { nestingLevels, nestingSizes, prototypeTask } from './exercise-config.js';
+import { scoreExercise } from './rules.js';
+import { pick, pickOtherId, shuffled, taskSignature } from './task-generation.js';
 
-export const prototypeDolls = [
-  { id: 'small', size: 1, name: 'Аня', label: 'Маленькая', color: '#c85b49' },
-  { id: 'medium', size: 2, name: 'Мила', label: 'Средняя', color: '#448477' },
-  { id: 'large', size: 3, name: 'Соня', label: 'Большая', color: '#75629b' },
-];
-
-const nestingSizes = prototypeDolls.map((doll) => doll.size);
-export const nestingSizeLabels = Object.freeze(
-  Object.fromEntries(prototypeDolls.map((doll) => [doll.size, doll.label])),
-);
-const chainLength = nestingSizes.length;
-const distractorCount = 2;
-export const nestingLevels = {
-  3.1: {
-    id: '3.1',
-    title: 'Размер',
-    criterion: exerciseCriterion.size,
-    total: chainLength,
-    required: chainLength,
-    seconds: 60,
-  },
-  3.2: {
-    id: '3.2',
-    title: 'Размер и цвет',
-    criterion: exerciseCriterion.color,
-    total: chainLength + distractorCount,
-    required: chainLength,
-    seconds: 75,
-  },
-  3.3: {
-    id: '3.3',
-    title: 'Размер и платочек',
-    criterion: exerciseCriterion.pattern,
-    total: chainLength + distractorCount,
-    required: chainLength,
-    seconds: 90,
-  },
-};
-const prototypeTask = {
-  dolls: prototypeDolls,
-  solution: prototypeDolls.map((doll) => doll.id),
-  condition: {},
-};
+export { nestingLevels, nestingSizeLabels, prototypeDolls } from './exercise-config.js';
 
 export function matchesNesting(doll, task) {
   return (

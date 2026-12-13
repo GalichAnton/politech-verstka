@@ -1,5 +1,5 @@
 import { formatActiveTime } from '../model/active-clock.js';
-import { campaignLength, maxCampaignScore } from '../model/campaign.js';
+import { campaignLength, maxCampaignScore } from '../model/exercise-config.js';
 import type { PlayerProfile } from '../model/profiles.js';
 import type { ResultsSession } from '../model/results.js';
 import { buildLeaderboard, personalResults } from '../model/results.js';

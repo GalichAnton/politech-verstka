@@ -1,7 +1,7 @@
 import { type CSSProperties, useEffect, useRef } from 'react';
 
+import { selectionColors, selectionPatterns } from '../model/constants.js';
 import type { SelectionResult, SelectionTask } from '../model/selection.js';
-import { selectionColors, selectionPatterns } from '../model/selection.js';
 import { initializeSelection } from '../model/selection-controller.js';
 import { DollPicture } from './DollPicture';
 

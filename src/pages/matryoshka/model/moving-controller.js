@@ -1,6 +1,5 @@
+import { trackEndInsetPx } from './constants.js';
 import { motionOffset } from './motion.js';
-
-const trackEndInsetPx = 8;
 
 export function initializeMotion(root, task, elapsed) {
   const view = root.ownerDocument.defaultView;

@@ -1,34 +1,27 @@
-import { millisecondsPerSecond } from './active-clock.js';
-import { nestingLevels } from './nesting.js';
-import { pointsPerExercise, scoreExercise } from './rules.js';
-import { selectionLevels } from './selection.js';
+import { campaignPhase, campaignRulesVersion, millisecondsPerSecond } from './constants.js';
+import {
+  campaignLength,
+  campaignOrder,
+  nestingLevels,
+  selectionLevels,
+  trainingOrder,
+} from './exercise-config.js';
+import { scoreExercise } from './rules.js';
 
-export const campaignRulesVersion = 2;
-
-export const campaignPhase = Object.freeze({
-  lesson: 'lesson',
-  playing: 'playing',
-  result: 'result',
-  complete: 'complete',
-});
-
-const selection = Object.values(selectionLevels);
-export const trainingOrder = Object.freeze({
-  find: Object.freeze(selection.filter((level) => !level.travel).map((level) => level.id)),
-  catch: Object.freeze(selection.filter((level) => level.travel).map((level) => level.id)),
-  nest: Object.freeze(Object.values(nestingLevels).map((level) => level.id)),
-});
-const trainingGroups = Object.values(trainingOrder);
-export const campaignOrder = Object.freeze(trainingGroups.flat());
-export const campaignLength = campaignOrder.length;
-export const maxCampaignScore = campaignLength * pointsPerExercise;
+export { campaignPhase, campaignRulesVersion } from './constants.js';
+export {
+  campaignLength,
+  campaignOrder,
+  maxCampaignScore,
+  trainingOrder,
+} from './exercise-config.js';
 
 export function isNestingExercise(id) {
   return Object.hasOwn(nestingLevels, id);
 }
 
 export function nextTrainingExercise(id) {
-  const group = trainingGroups.find((levels) => levels.includes(id));
+  const group = Object.values(trainingOrder).find((levels) => levels.includes(id));
   return group ? group[group.indexOf(id) + 1] : undefined;
 }
 

@@ -1,3 +1,4 @@
+import type { campaignPhase, campaignRulesVersion } from './constants.js';
 import type { NestingLevelId, NestingResult } from './nesting.js';
 import type { SelectionLevelId, SelectionResult } from './selection.js';
 
@@ -7,7 +8,7 @@ export type ExerciseResult =
 export type Campaign = {
   id: string;
   profileId: string;
-  rulesVersion: 2;
+  rulesVersion: typeof campaignRulesVersion;
   index: number;
   phase: (typeof campaignPhase)[keyof typeof campaignPhase];
   results: ExerciseResult[];
@@ -17,23 +18,16 @@ export type CampaignAction =
   | { type: 'resume'; campaign: Campaign }
   | { type: 'begin' | 'next' | 'abandon'; id: string }
   | { type: 'finish'; id: string; result: ExerciseResult };
-export const campaignOrder: readonly ExerciseId[];
-export const campaignLength: number;
-export const maxCampaignScore: number;
-export const campaignPhase: Readonly<{
-  lesson: 'lesson';
-  playing: 'playing';
-  result: 'result';
-  complete: 'complete';
-}>;
-export const trainingOrder: Readonly<{
-  find: readonly SelectionLevelId[];
-  catch: readonly SelectionLevelId[];
-  nest: readonly NestingLevelId[];
-}>;
+export { campaignPhase, campaignRulesVersion } from './constants.js';
+export {
+  campaignLength,
+  campaignOrder,
+  maxCampaignScore,
+  trainingOrder,
+} from './exercise-config.js';
+
 export function isNestingExercise(id: ExerciseId): id is NestingLevelId;
 export function nextTrainingExercise(id: ExerciseId): ExerciseId | undefined;
-export const campaignRulesVersion: 2;
 export function isExerciseResult(value: unknown, levelId: ExerciseId): value is ExerciseResult;
 export function createCampaign(id: string, profileId: string): Campaign;
 export function campaignReducer(state: Campaign | null, action: CampaignAction): Campaign | null;

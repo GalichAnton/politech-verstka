@@ -1,10 +1,11 @@
 import type { Campaign, campaignTotals, ExerciseResult } from './campaign.js';
+import type { campaignRulesVersion } from './constants.js';
 import type { PlayerProfile } from './profiles.js';
 
 export type SavedAttempt = {
   id: string;
   profileId: string;
-  rulesVersion: 2;
+  rulesVersion: typeof campaignRulesVersion;
   completedAt: string;
   results: ExerciseResult[];
 };
@@ -19,7 +20,7 @@ export type SaveOutcome = {
   attemptId: string | null;
   isBest: boolean;
 };
-export const resultsStorageKey: string;
+export { resultsStorageKey } from './constants.js';
 export function readCampaignProgress(profileId: string): Campaign | null;
 export function saveCampaignProgress(
   campaign: Campaign,

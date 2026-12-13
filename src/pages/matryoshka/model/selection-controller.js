@@ -1,10 +1,10 @@
+import { createActiveClock, formatActiveTime } from './active-clock.js';
 import {
-  createActiveClock,
-  formatActiveTime,
   millisecondsPerSecond,
+  selectionStatus,
   timerRefreshMs,
   urgentTimeMs,
-} from './active-clock.js';
+} from './constants.js';
 import { initializeMotion } from './moving-controller.js';
 import {
   createSelectionState,
@@ -13,7 +13,6 @@ import {
   selectDoll,
   selectionError,
   selectionResult,
-  selectionStatus,
 } from './selection.js';
 
 export function initializeSelection(root, task, onComplete) {

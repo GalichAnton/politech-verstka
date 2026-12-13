@@ -1,25 +1,18 @@
+import { createActiveClock, formatActiveTime } from './active-clock.js';
 import {
-  createActiveClock,
-  formatActiveTime,
+  boardPaddingPx,
+  compactBoardBreakpointPx,
+  compactLayout,
+  dragThresholdPx,
+  maxBoardColumns,
   millisecondsPerSecond,
+  nestingAnimationMs,
+  regularLayout,
   timerRefreshMs,
   urgentTimeMs,
-} from './active-clock.js';
-import {
-  attemptNesting,
-  createNestingState,
-  expireNesting,
-  nestingResult,
-  nestingSizeLabels,
-} from './nesting.js';
-
-const dragThresholdPx = 6;
-const nestingAnimationMs = 500;
-const compactBoardBreakpointPx = 520;
-const boardPaddingPx = 8;
-const maxBoardColumns = 3;
-const compactLayout = { minColumnWidth: 156, rowHeight: 320 };
-const regularLayout = { minColumnWidth: 174, rowHeight: 360 };
+} from './constants.js';
+import { nestingSizeLabels } from './exercise-config.js';
+import { attemptNesting, createNestingState, expireNesting, nestingResult } from './nesting.js';
 
 export function initializeNesting(root, { task, onComplete }) {
   const board = root.querySelector('[data-board]');

@@ -1,4 +1,4 @@
-import type { exerciseCriterion } from './rules.js';
+import type { exerciseCriterion } from './constants.js';
 import type { ScarfPattern } from './selection.js';
 
 export type PrototypeDoll = {
@@ -9,8 +9,7 @@ export type PrototypeDoll = {
   color: string;
 };
 
-export const prototypeDolls: ReadonlyArray<PrototypeDoll>;
-export const nestingSizeLabels: Readonly<Record<number, string>>;
+export { nestingLevels, nestingSizeLabels, prototypeDolls } from './exercise-config.js';
 export function shuffleSlots(previous?: number[]): number[];
 
 export type NestingLevelId = '3.1' | '3.2' | '3.3';
@@ -46,7 +45,6 @@ export type NestingResult = {
   score: number;
   elapsedMs: number;
 };
-export const nestingLevels: Record<NestingLevelId, NestingTask['level']>;
 export function generateNestingTask(
   levelId: NestingLevelId,
   previousSignature?: string | null,

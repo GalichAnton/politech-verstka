@@ -1,6 +1,5 @@
-export const millisecondsPerSecond: number;
-export const timerRefreshMs: number;
-export const urgentTimeMs: number;
+export { millisecondsPerSecond, timerRefreshMs, urgentTimeMs } from './constants.js';
+
 export function formatActiveTime(elapsedMs: number): string;
 export function createActiveClock(
   durationMs: number,

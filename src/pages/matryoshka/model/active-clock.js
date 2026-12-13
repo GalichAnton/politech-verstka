@@ -1,6 +1,6 @@
-export const millisecondsPerSecond = 1000;
-export const timerRefreshMs = 200;
-export const urgentTimeMs = 10 * millisecondsPerSecond;
+import { millisecondsPerSecond } from './constants.js';
+
+export { millisecondsPerSecond, timerRefreshMs, urgentTimeMs } from './constants.js';
 
 export function formatActiveTime(elapsedMs) {
   return `${Math.ceil(elapsedMs / millisecondsPerSecond)} с`;

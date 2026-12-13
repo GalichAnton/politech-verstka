@@ -1,9 +1,13 @@
 import { formatActiveTime } from '../model/active-clock.js';
 import type { Campaign } from '../model/campaign.js';
-import { campaignLength, campaignTotals, maxCampaignScore } from '../model/campaign.js';
-import { nestingLevels } from '../model/nesting.js';
+import { campaignTotals } from '../model/campaign.js';
+import {
+  campaignLength,
+  maxCampaignScore,
+  nestingLevels,
+  selectionLevels,
+} from '../model/exercise-config.js';
 import type { SaveOutcome } from '../model/results.js';
-import { selectionLevels } from '../model/selection.js';
 import { ResultSaveNotice } from './ResultSaveNotice';
 
 export function CampaignSummary({

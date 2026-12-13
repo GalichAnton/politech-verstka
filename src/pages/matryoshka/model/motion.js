@@ -1,4 +1,4 @@
-import { millisecondsPerSecond } from './active-clock.js';
+import { millisecondsPerSecond } from './constants.js';
 
 // A triangular wave: 0 and 1 are the corridor edges. Time is active game time.
 export function motionPosition(motion, elapsedMs) {

@@ -8,8 +8,8 @@ import {
   createCampaign,
   nextTrainingExercise,
 } from '../src/pages/matryoshka/model/campaign.js';
-import { nestingLevels } from '../src/pages/matryoshka/model/nesting.js';
-import { selectionLevels } from '../src/pages/matryoshka/model/selection.js';
+import { millisecondsPerSecond } from '../src/pages/matryoshka/model/constants.js';
+import { nestingLevels, selectionLevels } from '../src/pages/matryoshka/model/exercise-config.js';
 
 function resultFor(id, overrides = {}) {
   const nesting = id.startsWith('3.');
@@ -99,17 +99,20 @@ test('timeouts continue to the next group and aggregate with successful tasks ex
   });
 });
 
-test('nine timeouts are a complete attempt with zero points and 540 seconds of active time', () => {
+test('nine timeouts are a complete attempt with zero points and the sum of all time limits', () => {
   let run = createCampaign('timeouts', 'player');
+  let totalLimitMs = 0;
   for (const id of campaignOrder) {
     const level = selectionLevels[id] ?? nestingLevels[id];
+    const limitMs = level.seconds * millisecondsPerSecond;
+    totalLimitMs += limitMs;
     run = act(run, 'begin');
     run = act(run, 'finish', {
       result: resultFor(id, {
         success: false,
         found: 0,
         score: 0,
-        elapsedMs: level.seconds * 1000,
+        elapsedMs: limitMs,
       }),
     });
     run = act(run, 'next');
@@ -120,7 +123,7 @@ test('nine timeouts are a complete attempt with zero points and 540 seconds of a
     successes: 0,
     errors: 0,
     score: 0,
-    elapsedMs: 540000,
+    elapsedMs: totalLimitMs,
   });
 });
 
@@ -172,7 +175,7 @@ test('out-of-order, duplicate and inconsistent results cannot change the current
     resultFor('1.1', { score: 900 }),
     resultFor('1.1', { errors: -1 }),
     resultFor('1.1', { elapsedMs: NaN }),
-    resultFor('1.1', { elapsedMs: 40001 }),
+    resultFor('1.1', { elapsedMs: selectionLevels['1.1'].seconds * millisecondsPerSecond + 1 }),
     resultFor('1.1', { found: 1 }),
     resultFor('1.1', { required: 99 }),
   ]) {

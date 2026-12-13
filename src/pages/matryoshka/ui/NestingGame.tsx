@@ -1,10 +1,10 @@
 import { type CSSProperties, useEffect, useRef } from 'react';
 
+import { selectionColors, selectionPatterns } from '../model/constants.js';
+import { nestingSizeLabels } from '../model/exercise-config.js';
 import type { NestingResult, NestingTask } from '../model/nesting.js';
-import { nestingSizeLabels } from '../model/nesting.js';
 import type { NestingController } from '../model/nesting-controller.js';
 import { initializeNesting } from '../model/nesting-controller.js';
-import { selectionColors, selectionPatterns } from '../model/selection.js';
 import { DollPicture } from './DollPicture';
 
 export function NestingGame({

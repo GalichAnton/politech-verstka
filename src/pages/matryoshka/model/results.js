@@ -1,23 +1,22 @@
+import { campaignTotals, isExerciseResult } from './campaign.js';
 import {
-  campaignLength,
-  campaignOrder,
   campaignPhase,
   campaignRulesVersion,
-  campaignTotals,
-  isExerciseResult,
-} from './campaign.js';
+  maxStoredIdLength,
+  progressFormatVersion,
+  progressStorageKeyPrefix,
+  resultsFormatVersion,
+  resultsStorageKey,
+} from './constants.js';
+import { campaignLength, campaignOrder } from './exercise-config.js';
 import { readProfileSession } from './profiles.js';
 
-const resultsFormatVersion = 1;
-const progressFormatVersion = 1;
-const maxStoredIdLength = 200;
-// A new rules version gets a separate archive; older archives are never overwritten.
-export const resultsStorageKey = `my-sosnovy-bor:matryoshka:results:rules-${campaignRulesVersion}:v${resultsFormatVersion}`;
+export { resultsStorageKey } from './constants.js';
+
 const defaultStorage = () => globalThis.localStorage;
 const validId = (value) =>
   typeof value === 'string' && value.length > 0 && value.length <= maxStoredIdLength;
-const progressKey = (profileId) =>
-  `my-sosnovy-bor:matryoshka:progress:rules-${campaignRulesVersion}:v${progressFormatVersion}:${profileId}`;
+const progressKey = (profileId) => `${progressStorageKeyPrefix}${profileId}`;
 
 function copyResult(result) {
   return {

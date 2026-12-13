@@ -1,6 +1,6 @@
-const profileFormatVersion = 1;
-export const profileStorageKey = `my-sosnovy-bor:matryoshka:profiles:v${profileFormatVersion}`;
-export const maxPlayerNameLength = 24;
+import { maxPlayerNameLength, profileFormatVersion, profileStorageKey } from './constants.js';
+
+export { maxPlayerNameLength, profileStorageKey } from './constants.js';
 
 export function normalizePlayerName(value) {
   return typeof value === 'string' ? value.normalize('NFC').trim().replace(/\s+/gu, ' ') : '';
