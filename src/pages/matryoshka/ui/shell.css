@@ -270,6 +270,101 @@ button.matryoshka-menu-card:hover {
   background: #21362e80;
 }
 
+.matryoshka-result-success {
+  align-items: center;
+  background: linear-gradient(110deg, #fcf4df, var(--color-tint));
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: clamp(0.625rem, 2vw, 1.25rem);
+  grid-template-columns: clamp(6.25rem, 25vw, 11rem) minmax(0, 1fr);
+  padding: clamp(0.5rem, 2vw, 1rem);
+}
+
+.matryoshka-result-success .matryoshka-lead {
+  margin: 0;
+}
+
+.matryoshka-celebration {
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(ellipse at center, #fff8e6 0%, #f5e3b8 33%, transparent 68%);
+  display: grid;
+  overflow: clip;
+  place-items: center;
+  pointer-events: none;
+  position: relative;
+}
+
+.matryoshka-celebration-doll {
+  --doll-color: #c05245;
+
+  animation: matryoshka-celebration-hop 900ms ease-out both;
+  filter: drop-shadow(0 0.3rem 0.25rem #6b3f292e);
+  transform-origin: center bottom;
+  width: 43%;
+}
+
+.matryoshka-celebration-doll svg {
+  display: block;
+  width: 100%;
+}
+
+.matryoshka-celebration-sparks {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.matryoshka-celebration-spark-group {
+  animation: matryoshka-celebration-burst 950ms 45ms ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.matryoshka-celebration-spark-group-left {
+  --burst-offset: 27px;
+}
+
+.matryoshka-celebration-spark-group-right {
+  --burst-offset: -27px;
+}
+
+@keyframes matryoshka-celebration-hop {
+  0% {
+    transform: translateY(3%) scale(0.91, 0.84);
+  }
+
+  42% {
+    transform: translateY(-13%) scale(0.98, 1.05);
+  }
+
+  72% {
+    transform: translateY(1%) scale(1.05, 0.94);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes matryoshka-celebration-burst {
+  0% {
+    opacity: 0;
+    transform: translate(var(--burst-offset), 19px) scale(0.35);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.12);
+  }
+
+  100% {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
 .matryoshka-summary {
   display: flex;
   flex-wrap: wrap;
@@ -339,6 +434,26 @@ button.matryoshka-menu-card:hover {
   color: var(--color-muted);
   display: block;
   font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matryoshka-celebration-doll,
+  .matryoshka-celebration-spark-group {
+    animation: none;
+  }
+}
+
+@media (width < 440px) {
+  .matryoshka-result-success {
+    gap: 0.25rem;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .matryoshka-celebration {
+    width: 7rem;
+  }
 }
 
 @media (width < 760px) {

@@ -55,8 +55,8 @@ export const taskGenerationAttempts = 5;
 // Варианты масштаба карточек в заданиях на выбор и ловлю.
 export const dollScales = [0.92, 1, 1.08];
 
-// Отступ от конца дорожки, который оставляет движущейся фигуре запас места.
-export const trackEndInsetPx = 8;
+// Отступ карточек от каждой границы общего поля движения, в пикселях.
+export const movingBoardInsetPx = 6;
 
 // Минимальное смещение указателя в пикселях, чтобы начать перетаскивание.
 export const dragThresholdPx = 6;

@@ -32,7 +32,7 @@ export const timerRefreshMs: number;
 export const urgentTimeMs: number;
 export const taskGenerationAttempts: number;
 export const dollScales: readonly number[];
-export const trackEndInsetPx: number;
+export const movingBoardInsetPx: number;
 export const dragThresholdPx: number;
 export const nestingAnimationMs: number;
 export const compactBoardBreakpointPx: number;

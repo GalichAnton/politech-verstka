@@ -15,7 +15,7 @@ import {
   selectionResult,
 } from './selection.js';
 
-export function initializeSelection(root, task, onComplete) {
+export function initializeSelection(root, task, onComplete, onScarfPreview) {
   const status = root.querySelector('[data-selection-status]');
   const progress = root.querySelector('[data-selection-progress]');
   const errors = root.querySelector('[data-selection-errors]');
@@ -76,6 +76,20 @@ export function initializeSelection(root, task, onComplete) {
     } else render();
   }
   for (const button of buttons) {
+    if (onScarfPreview) {
+      button.addEventListener(
+        'mouseenter',
+        () => {
+          if (paused || notified) return;
+          const doll = task.dolls.find((item) => item.id === button.dataset.choice);
+          onScarfPreview(doll?.pattern ?? null);
+        },
+        { signal: controller.signal },
+      );
+      button.addEventListener('mouseleave', () => onScarfPreview(null), {
+        signal: controller.signal,
+      });
+    }
     button.addEventListener(
       'click',
       () => {
@@ -112,6 +126,7 @@ export function initializeSelection(root, task, onComplete) {
         clock.pause();
         motion?.stop();
         paused = true;
+        onScarfPreview?.(null);
         stopTimer();
         if (clock.remaining() <= 0) state = expireSelection(state);
       } else {

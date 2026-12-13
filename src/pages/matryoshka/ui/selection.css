@@ -19,6 +19,36 @@
   min-height: 3rem;
 }
 
+.matryoshka-scarf-preview {
+  align-items: center;
+  background: var(--color-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  padding: 0.5rem 0.75rem;
+}
+
+.matryoshka-scarf-preview p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.matryoshka-scarf-swatch {
+  aspect-ratio: 1;
+  background: #efd08a;
+  border: 1px solid #b98a4f;
+  border-radius: 0.375rem;
+  color: #88543b;
+  overflow: hidden;
+}
+
+.matryoshka-scarf-swatch svg {
+  display: block;
+  width: 100%;
+}
+
 .matryoshka-selection-time[data-urgent='true'] {
   color: #a2402e;
 }
@@ -50,34 +80,37 @@
   display: contents;
 }
 
-.matryoshka-moving-game .matryoshka-selection-board {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
-
-.matryoshka-corridor {
-  background: var(--color-tint);
+.matryoshka-moving-board {
+  background: radial-gradient(ellipse at 60% 20%, var(--color-surface), var(--color-tint));
+  border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  height: 260px;
-  min-width: 0;
+  display: block;
+  height: clamp(29rem, 68vh, 37rem);
+  margin-inline: auto;
+  margin-top: 1rem;
+  max-width: 52rem;
+  overflow: clip;
+  padding-block: 0;
   position: relative;
 }
 
-.matryoshka-corridor[hidden] {
-  display: none;
-}
-
 .matryoshka-moving-game .matryoshka-choice {
-  font-size: 0.875rem;
-  height: 252px;
-  padding: 0.35rem;
-  width: 132px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  padding: 0.375rem 0.25rem;
+  width: clamp(5rem, 13vw, 7rem);
 }
 
-.matryoshka-corridor .matryoshka-choice {
-  left: 4px;
+.matryoshka-moving-board .matryoshka-choice {
+  box-shadow: 0 0.15rem 0.4rem #21362e26;
+  left: 0;
   position: absolute;
-  top: 4px;
+  top: 0;
   will-change: transform;
+}
+
+.matryoshka-moving-board .matryoshka-choice:focus-visible {
+  z-index: 1;
 }
 
 .matryoshka-caught {
@@ -131,12 +164,13 @@
 }
 
 .matryoshka-moving-game .matryoshka-choice svg {
-  height: 76px;
-  width: 54px;
+  height: clamp(3.125rem, 7.5vw, 4.5rem);
+  width: clamp(2.125rem, 5vw, 3rem);
 }
 
 .matryoshka-moving-game .matryoshka-choice strong {
-  font-size: 1rem;
+  font-size: 0.875rem;
+  margin-block: 0.125rem;
 }
 
 .matryoshka-choice:not([aria-disabled='true']):hover {
@@ -161,6 +195,10 @@
 .matryoshka-choice-mark {
   font-weight: 600;
   min-height: 1.5em;
+}
+
+.matryoshka-moving-board .matryoshka-choice-mark {
+  display: none;
 }
 
 .matryoshka-choice[data-answer='correct'] .matryoshka-choice-mark {
@@ -189,5 +227,17 @@
 @media (height <= 600px) {
   .matryoshka-selection-hud {
     position: static;
+  }
+}
+
+@media (width < 560px) {
+  .matryoshka-moving-board {
+    min-height: 34rem;
+  }
+}
+
+@media (any-hover: none) {
+  .matryoshka-scarf-preview {
+    display: none;
   }
 }

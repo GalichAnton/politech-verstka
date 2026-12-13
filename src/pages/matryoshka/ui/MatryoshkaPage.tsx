@@ -56,6 +56,7 @@ import { CampaignSummary } from './CampaignSummary';
 import { DollPicture } from './DollPicture';
 import { Leaderboard } from './Leaderboard';
 import { NestingGame } from './NestingGame';
+import { ResultCelebration } from './ResultCelebration';
 import { ResultSaveNotice } from './ResultSaveNotice';
 import { SelectionGame } from './SelectionGame';
 
@@ -676,7 +677,7 @@ export function MatryoshkaPage() {
                 отдельного задания доступен в тренировке.
               </li>
               <li>
-                В «Поймай нужную» фигуры движутся по отдельным дорожкам. После ответа они
+                В «Поймай нужную» фигуры свободно движутся по общему полю. После ответа они
                 останавливаются в области найденных или ошибочных ответов. Пауза останавливает
                 движение.
               </li>
@@ -772,9 +773,10 @@ export function MatryoshkaPage() {
                 <p>{selectionLesson[selectionLevels[exercise].criterion]}</p>
                 {selectionLevels[exercise].travel && (
                   <p>
-                    У каждой фигуры своя дорожка. Нажми на движущуюся матрёшку, чтобы поймать её.
-                    Пойманные фигуры остановятся в областях «Найденные» и «Не подходят». Пауза
-                    остановит время и движение; после неё фигуры продолжат с прежнего места.
+                    Матрёшки движутся по всему полю и меняют направление у его границ. Нажми на
+                    подходящую матрёшку, чтобы поймать её. Пойманные фигуры остановятся в областях
+                    «Найденные» и «Не подходят». Пауза остановит время и движение; после неё фигуры
+                    продолжат с прежнего места.
                   </p>
                 )}
                 <p>
@@ -853,15 +855,18 @@ export function MatryoshkaPage() {
             className="matryoshka-panel"
             aria-label={campaign ? 'Результат задания' : 'Результат тренировки'}
           >
-            <p className="matryoshka-lead">
-              {result.success
-                ? result.kind === 'nesting'
-                  ? 'Три подходящие матрёшки собраны в одну. Получилось!'
-                  : 'Ты нашёл всех матрёшек по условию. Отличная работа!'
-                : campaign
-                  ? 'Время этого задания вышло. Можно продолжить прохождение.'
-                  : 'Попробуй ещё раз: появится новое случайное задание.'}
-            </p>
+            <div className={result.success ? 'matryoshka-result-success' : undefined}>
+              {result.success && <ResultCelebration />}
+              <p className="matryoshka-lead">
+                {result.success
+                  ? result.kind === 'nesting'
+                    ? 'Три подходящие матрёшки собраны в одну. Получилось!'
+                    : 'Ты нашёл всех матрёшек по условию. Отличная работа!'
+                  : campaign
+                    ? 'Время этого задания вышло. Можно продолжить прохождение.'
+                    : 'Попробуй ещё раз: появится новое случайное задание.'}
+              </p>
+            </div>
             <dl className="matryoshka-summary">
               <div>
                 <dt>{result.kind === 'nesting' ? 'Вложено' : 'Найдено'}</dt>

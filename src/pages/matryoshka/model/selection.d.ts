@@ -9,15 +9,17 @@ export type SelectionLevel = {
   total: number;
   required: number;
   seconds: number;
+  showScarfPreview?: boolean;
   travel?: [number, number];
 };
+type AxisMotion = { position: number; direction: number; seconds: number };
 export type SelectionDoll = {
   id: string;
   name: string;
   color: string;
   pattern: ScarfPattern;
   size: number;
-  motion?: { position: number; direction: number; seconds: number };
+  motion?: { x: AxisMotion; y: AxisMotion };
 };
 export type SelectionTask = {
   level: SelectionLevel;

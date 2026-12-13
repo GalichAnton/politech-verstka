@@ -3,7 +3,8 @@ import { exerciseCriterion, pointsPerExercise } from './constants.js';
 // Задания 1.x и 2.x используют одну модель выбора.
 // id — идентификатор задания, title — название, criterion — проверяемый признак.
 // total — число фигур на поле, required — сколько фигур должны подходить.
-// seconds — лимит времени. travel — диапазон времени прохода дорожки в секундах, только для 2.x.
+// seconds — лимит времени. travel — диапазон времени прохода между краями поля по одной оси.
+// showScarfPreview — показывает крупный образец узора при наведении на фигуру.
 export const selectionLevels = {
   1.1: {
     id: '1.1',
@@ -20,6 +21,7 @@ export const selectionLevels = {
     total: 8,
     required: 3,
     seconds: 50,
+    showScarfPreview: true,
   },
   1.3: {
     id: '1.3',

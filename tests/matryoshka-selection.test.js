@@ -56,12 +56,11 @@ test('1800 generated tasks have exact counts, unique names and complete solution
       }
       for (const doll of task.dolls) {
         if (task.level.travel) {
-          assert.ok(doll.motion.position >= 0 && doll.motion.position <= 1);
-          assert.ok([-1, 1].includes(doll.motion.direction));
-          assert.ok(
-            doll.motion.seconds >= task.level.travel[0] &&
-              doll.motion.seconds <= task.level.travel[1],
-          );
+          for (const axis of [doll.motion.x, doll.motion.y]) {
+            assert.ok(axis.position >= 0 && axis.position <= 1);
+            assert.ok([-1, 1].includes(axis.direction));
+            assert.ok(axis.seconds >= task.level.travel[0] && axis.seconds <= task.level.travel[1]);
+          }
         } else assert.equal(doll.motion, undefined);
       }
       previous = task.signature;
@@ -80,7 +79,7 @@ test('motion reflects at both edges and takes the configured time for one full t
   assert.equal(motionPosition(motion, 32004000), 0.5);
 });
 
-test('motion remains inside resized corridors, including late frames and both directions', () => {
+test('motion offsets stay inside resized field bounds, including late frames and both directions', () => {
   for (const direction of [-1, 1]) {
     for (const width of [190, 280, 600]) {
       const motion = { position: 0.37, direction, seconds: 4.2 };
@@ -118,6 +117,12 @@ test('a constant random source terminates and still avoids an immediate repeat',
       second.dolls.filter((doll) => matchesSelection(doll, second)).length,
       second.level.required,
     );
+    if (first.level.travel) {
+      const positions = first.dolls.map(
+        ({ motion }) => `${motion.x.position},${motion.y.position}`,
+      );
+      assert.equal(new Set(positions).size, first.level.total);
+    }
   }
 });
 test('one figure can be answered only once; mistakes do not mutate the previous state', () => {

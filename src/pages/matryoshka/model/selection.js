@@ -8,6 +8,7 @@ import {
   taskGenerationAttempts,
 } from './constants.js';
 import { selectionLevels } from './exercise-config.js';
+import { createBoardMotion } from './motion.js';
 import { scoreExercise } from './rules.js';
 import { pick, pickOtherId, shuffled, taskSignature } from './task-generation.js';
 
@@ -79,13 +80,7 @@ function buildTask(levelId, random) {
       pattern: dollPattern,
       size: pick(dollScales, random),
       ...(level.travel
-        ? {
-            motion: {
-              position: random(),
-              direction: random() < 0.5 ? -1 : 1,
-              seconds: level.travel[0] + random() * (level.travel[1] - level.travel[0]),
-            },
-          }
+        ? { motion: createBoardMotion(index, level.total, level.travel, random) }
         : {}),
     };
   });
