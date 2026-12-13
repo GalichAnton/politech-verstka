@@ -91,6 +91,20 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className={styles.game} aria-labelledby="matryoshka-card-title">
+        <div>
+          <p className={styles.eyebrow}>Обучающая игра</p>
+          <h2 id="matryoshka-card-title">Матрёшка</h2>
+          <p>
+            Находи матрёшек по цвету, платочку и имени, лови движущиеся фигуры и собирай их по
+            размеру. Девять заданий, отдельные тренировки и локальный рейтинг.
+          </p>
+        </div>
+        <Link className={styles.button} to="/matryoshka">
+          Играть в Матрёшку
+        </Link>
+      </section>
+
       <aside className={styles.note}>
         <p className={styles.eyebrow}>О проекте</p>
         <h2>Мой Сосновый Бор</h2>

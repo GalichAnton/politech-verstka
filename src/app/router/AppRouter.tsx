@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 
 import { AboutPage } from '@pages/about';
 import { HomePage } from '@pages/home';
+import { MatryoshkaPage } from '@pages/matryoshka';
 import { NotFoundPage } from '@pages/not-found';
 import { PlacesPage } from '@pages/places';
 import { PracticePage } from '@pages/practice';
@@ -21,6 +22,7 @@ export function AppRouter() {
         <Route path="about" element={<AboutPage />} />
         <Route path="places" element={<PlacesPage />} />
         <Route path="practice" element={<PracticePage />} />
+        <Route path="matryoshka" element={<MatryoshkaPage />} />
         <Route path="practice/task-01" element={<TaskOnePage />} />
         <Route path="practice/task-02" element={<TaskTwoPage />} />
         <Route path="practice/task-03" element={<TaskThreePage />} />

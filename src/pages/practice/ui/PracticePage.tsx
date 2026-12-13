@@ -36,6 +36,10 @@ export function PracticePage() {
           <Link to="/practice/task-05">Задание 5. Перетаскивание — Соберите лису</Link>
         </li>
       </ul>
+      <h2>Курсовая работа</h2>
+      <p>
+        <Link to="/matryoshka">Матрёшка — курсовая работа</Link>
+      </p>
       <p>
         <Link to="/">Вернуться к городскому гиду →</Link>
       </p>

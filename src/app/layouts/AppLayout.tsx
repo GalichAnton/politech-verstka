@@ -13,6 +13,7 @@ const navigation = [
   { label: 'О городе', to: '/about' },
   { label: 'Места и прогулки', to: '/places' },
   { label: 'Практикум', to: '/practice' },
+  { label: 'Матрёшка', to: '/matryoshka' },
 ];
 
 const pageTitles: Record<string, string> = {
@@ -20,6 +21,7 @@ const pageTitles: Record<string, string> = {
   '/about': 'История города — Мой Сосновый Бор',
   '/places': 'Места и прогулки — Мой Сосновый Бор',
   '/practice': 'Практикум — Мой Сосновый Бор',
+  '/matryoshka': 'Матрёшка — Мой Сосновый Бор',
   '/practice/task-01': 'Задание 1 — Мой Сосновый Бор',
   '/practice/task-02': 'Задание 2. Рисунок CSS — Мой Сосновый Бор',
   '/practice/task-03': 'Задание 3. Flexbox — Мой Сосновый Бор',

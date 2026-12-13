@@ -1,0 +1,357 @@
+.matryoshka-shell {
+  margin-top: 2rem;
+}
+
+.matryoshka-player-bar,
+.matryoshka-screen-heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.matryoshka-player-bar p,
+.matryoshka-screen-heading h2 {
+  margin: 0;
+}
+
+.matryoshka-player-bar {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+.matryoshka-player-bar strong,
+.matryoshka-profile-button {
+  overflow-wrap: anywhere;
+}
+
+.matryoshka-screen-heading h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.matryoshka-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.matryoshka-panel h3 {
+  margin-top: 0;
+}
+
+.matryoshka-welcome {
+  align-items: center;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) 180px;
+}
+
+.matryoshka-welcome-art {
+  --doll-color: #448477;
+
+  max-width: 180px;
+}
+
+.matryoshka-welcome-art svg {
+  display: block;
+  width: 100%;
+}
+
+.matryoshka-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.matryoshka-input {
+  background: var(--color-background);
+  border: 1px solid var(--color-muted);
+  border-radius: 0.5rem;
+  color: var(--color-text);
+  max-width: 28rem;
+  min-height: 48px;
+  padding: 0.625rem 0.75rem;
+  width: 100%;
+}
+
+.matryoshka-input[aria-invalid='true'] {
+  border-color: #a2402e;
+}
+
+.matryoshka-small {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.matryoshka-form-error {
+  color: #a2402e;
+}
+
+.matryoshka-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.matryoshka-button,
+.matryoshka-profile-button {
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+}
+
+.matryoshka-button:hover {
+  background: var(--color-text);
+}
+
+.matryoshka-button-secondary {
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.matryoshka-button-secondary:hover {
+  background: var(--color-tint);
+}
+
+.matryoshka-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.matryoshka-text-button {
+  background: transparent;
+  border: 0;
+  border-radius: 0.25rem;
+  color: var(--color-accent);
+  cursor: pointer;
+  min-height: 48px;
+  padding: 0.25rem 0;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.matryoshka-profiles {
+  margin-top: 1.5rem;
+}
+
+.matryoshka-profiles ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.matryoshka-profile-button {
+  background: var(--color-tint);
+  border-color: var(--color-border);
+  color: var(--color-accent);
+}
+
+.matryoshka-menu-grid,
+.matryoshka-levels {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.matryoshka-menu-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+
+.matryoshka-personal-results {
+  background: var(--color-tint);
+  border-radius: 0.75rem;
+  margin-block: 1rem;
+  padding: 1rem;
+}
+
+.matryoshka-results-table tr[data-current='true'] {
+  background: var(--color-tint);
+}
+
+.matryoshka-menu-card {
+  background: var(--color-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  text-align: start;
+}
+
+button.matryoshka-menu-card {
+  cursor: pointer;
+}
+
+button.matryoshka-menu-card:hover {
+  border-color: var(--color-accent);
+}
+
+.matryoshka-menu-card strong {
+  font-size: 1.125rem;
+}
+
+.matryoshka-menu-card span {
+  font-size: 0.875rem;
+}
+
+.matryoshka-card-unavailable {
+  background: #f3f3ef;
+  color: var(--color-muted);
+}
+
+.matryoshka-lead {
+  font-size: 1.125rem;
+  max-width: 48rem;
+}
+
+.matryoshka-rules-list {
+  max-width: 52rem;
+  padding-left: 1.5rem;
+}
+
+.matryoshka-rules-list li {
+  margin-bottom: 0.75rem;
+}
+
+.matryoshka-storage-note,
+.matryoshka-pause-panel {
+  background: var(--color-tint);
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.matryoshka-pause-panel {
+  margin-top: 1rem;
+}
+
+.matryoshka-pause-panel h3 {
+  margin-top: 0;
+}
+
+.matryoshka-paused .matryoshka-board {
+  visibility: hidden;
+}
+
+.matryoshka-paused .matryoshka-reset {
+  visibility: hidden;
+}
+
+.matryoshka-dialog {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  color: var(--color-text);
+  max-height: calc(100dvh - 2rem);
+  max-width: 32rem;
+  overflow: auto;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  width: calc(100% - 2rem);
+}
+
+.matryoshka-dialog::backdrop {
+  background: #21362e80;
+}
+
+.matryoshka-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  margin-bottom: 1.5rem;
+}
+
+.matryoshka-summary dt {
+  color: var(--color-muted);
+}
+
+.matryoshka-summary dd {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.matryoshka-campaign-progress {
+  background: var(--color-tint);
+  border-radius: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+}
+
+.matryoshka-campaign-progress p {
+  margin: 0.25rem 0;
+}
+
+.matryoshka-campaign-progress progress {
+  accent-color: var(--color-accent);
+  display: block;
+  height: 0.75rem;
+  margin-block: 0.5rem;
+  max-width: 36rem;
+  width: 100%;
+}
+
+.matryoshka-results-scroll {
+  margin-block: 1.5rem;
+  overflow-x: auto;
+}
+
+.matryoshka-results-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.matryoshka-results-table caption {
+  font-weight: 600;
+  padding-bottom: 0.75rem;
+  text-align: start;
+}
+
+.matryoshka-results-table th,
+.matryoshka-results-table td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.75rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.matryoshka-results-table thead {
+  background: var(--color-tint);
+}
+
+.matryoshka-result-progress {
+  color: var(--color-muted);
+  display: block;
+  font-size: 0.875rem;
+}
+
+@media (width < 760px) {
+  .matryoshka-welcome {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matryoshka-welcome-art {
+    display: none;
+  }
+
+  .matryoshka-menu-grid,
+  .matryoshka-levels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

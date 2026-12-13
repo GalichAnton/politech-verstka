@@ -11,6 +11,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "test:matryoshka": "node --test tests/matryoshka.test.js tests/matryoshka-profiles.test.js tests/matryoshka-selection.test.js tests/matryoshka-campaign.test.js tests/matryoshka-results.test.js",
     "typecheck": "tsc -b",
     "lint": "pnpm run lint:code && pnpm run lint:styles",
     "lint:code": "eslint . --max-warnings=0",

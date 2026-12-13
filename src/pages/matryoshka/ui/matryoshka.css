@@ -1,0 +1,312 @@
+.matryoshka-game {
+  margin-top: 2rem;
+}
+
+.matryoshka-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.matryoshka-toolbar h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0;
+}
+
+.matryoshka-eyebrow {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.matryoshka-reset {
+  background: var(--color-accent);
+  border: 2px solid var(--color-accent);
+  border-radius: 0.5rem;
+  color: white;
+  cursor: pointer;
+  min-height: 48px;
+  padding: 0.5rem 1rem;
+}
+
+.matryoshka-reset:hover {
+  background: var(--color-text);
+}
+
+.matryoshka-scoreboard {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.matryoshka-scoreboard p {
+  margin: 0;
+}
+
+.matryoshka-scoreboard output {
+  font-weight: 700;
+  margin-left: 0.5rem;
+}
+
+.matryoshka-status {
+  align-content: center;
+  background: var(--color-tint);
+  border-inline-start: 4px solid var(--color-accent);
+  border-radius: 0.25rem;
+  margin: 1rem 0;
+  min-height: 4.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.matryoshka-status[data-kind='error'] {
+  background: #fff0ea;
+  border-color: #a2402e;
+  color: #7e3021;
+}
+
+.matryoshka-status[data-kind='success'] {
+  font-weight: 600;
+}
+
+.matryoshka-board {
+  background: linear-gradient(180deg, #f1f5ed 0%, #f1f5ed 83%, #e3e9db 83%);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  container-type: inline-size;
+  height: 420px;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+}
+
+.matryoshka-piece {
+  align-items: center;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  color: var(--color-text);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  left: 50%;
+  padding: 0.5rem;
+  position: absolute;
+  top: 50%;
+  touch-action: none;
+  transform: translate(-50%, -50%) translate(var(--drag-x, 0), var(--drag-y, 0));
+  user-select: none;
+  width: 156px;
+  z-index: 1;
+}
+
+.matryoshka-game [hidden] {
+  display: none;
+}
+
+.matryoshka-piece svg {
+  display: block;
+  flex-shrink: 0;
+  height: 150px;
+  overflow: visible;
+  pointer-events: none;
+  width: 100px;
+}
+
+.matryoshka-piece[data-size='1'] svg {
+  height: 108px;
+  width: 72px;
+}
+
+.matryoshka-piece[data-size='3'] svg {
+  height: 195px;
+  width: 130px;
+}
+
+.matryoshka-doll-body {
+  fill: var(--doll-color);
+}
+
+.matryoshka-piece-name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.matryoshka-piece-size,
+.matryoshka-piece-inside {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.matryoshka-piece-inside {
+  color: var(--color-accent);
+  min-height: 1.5em;
+}
+
+.matryoshka-piece[aria-pressed='true'] {
+  background: #fff9;
+  border-color: var(--color-accent);
+}
+
+.matryoshka-piece-target {
+  border-color: #5e826e;
+  border-style: dashed;
+}
+
+.matryoshka-piece-over {
+  background: #d9ead5;
+  border-style: solid;
+}
+
+.matryoshka-piece-dragging {
+  cursor: grabbing;
+  z-index: 4;
+}
+
+.matryoshka-piece[aria-disabled='true'] {
+  cursor: default;
+}
+
+.matryoshka-piece-inserting {
+  animation: matryoshka-insert var(--matryoshka-insert-duration) ease-in-out both;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.matryoshka-piece-opening {
+  z-index: 2;
+}
+
+.matryoshka-piece-opening .matryoshka-doll-lid {
+  animation: matryoshka-open var(--matryoshka-insert-duration) ease-in-out both;
+}
+
+.matryoshka-contents {
+  margin: 1rem 0;
+}
+
+.matryoshka-contents span {
+  font-weight: 600;
+}
+
+.matryoshka-help {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.matryoshka-result {
+  background: var(--color-tint);
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+  padding: 1.25rem;
+}
+
+.matryoshka-result h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.matryoshka-result p {
+  margin: 0;
+}
+
+.matryoshka-complete .matryoshka-board {
+  border-color: var(--color-accent);
+}
+
+.matryoshka-nesting-hud {
+  background: var(--color-background);
+  padding-top: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.matryoshka-nesting-hud h3 {
+  margin-block: 0 0.75rem;
+}
+
+@media (height <= 600px) {
+  .matryoshka-nesting-hud {
+    position: static;
+  }
+}
+
+.matryoshka-nesting-task .matryoshka-piece {
+  height: 340px;
+  justify-content: flex-end;
+  width: 148px;
+}
+
+.matryoshka-piece-trait {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@container (width < 520px) {
+  .matryoshka-nesting-task .matryoshka-piece {
+    height: 300px;
+  }
+}
+
+@keyframes matryoshka-insert {
+  0% {
+    transform: translate(-50%, -50%) translate(var(--insert-start-x), var(--insert-start-y));
+  }
+
+  60% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(var(--insert-x), var(--insert-y)) scale(0.65);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--insert-x), var(--insert-y)) scale(0.15);
+  }
+}
+
+@keyframes matryoshka-open {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  35%,
+  65% {
+    transform: translateY(-30px);
+  }
+}
+
+@container (width < 520px) {
+  .matryoshka-piece svg {
+    height: 123px;
+    width: 82px;
+  }
+
+  .matryoshka-piece[data-size='1'] svg {
+    height: 90px;
+    width: 60px;
+  }
+
+  .matryoshka-piece[data-size='3'] svg {
+    height: 153px;
+    width: 102px;
+  }
+}
+
+.matryoshka-board[data-layout='vertical'] {
+  height: 730px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matryoshka-piece-inserting {
+    animation-timing-function: steps(1, end);
+  }
+
+  .matryoshka-piece-opening .matryoshka-doll-lid {
+    animation: none;
+  }
+}
