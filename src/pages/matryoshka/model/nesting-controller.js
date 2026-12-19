@@ -369,7 +369,7 @@ export function initializeNesting(root, { task, onComplete }) {
   });
   render();
   layout();
-  announce(task.instruction);
+  announce('Перетащи самую маленькую подходящую матрёшку.');
   observer.observe(board);
 
   return {

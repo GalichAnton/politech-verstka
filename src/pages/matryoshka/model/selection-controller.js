@@ -21,6 +21,7 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
   const errors = root.querySelector('[data-selection-errors]');
   const time = root.querySelector('[data-selection-time]');
   const buttons = [...root.querySelectorAll('[data-choice]')];
+  const confirm = root.querySelector('[data-selection-confirm]');
   const controller = new AbortController();
   const view = root.ownerDocument.defaultView;
   const clock = createActiveClock(task.level.seconds * millisecondsPerSecond, () =>
@@ -31,6 +32,29 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
   let interval = null;
   let notified = false;
   const motion = task.level.travel ? initializeMotion(root, task, () => clock.elapsed()) : null;
+  let selected = buttons[0];
+
+  function available(button) {
+    return !state.answered.includes(button.dataset.choice);
+  }
+
+  function focusChoice(button) {
+    if (!button || !available(button)) return;
+    selected = button;
+    button.focus({ preventScroll: true });
+    render();
+  }
+
+  function nextChoice(button, direction = 1) {
+    const remaining = buttons.filter(available);
+    if (remaining.length === 0) return undefined;
+    const index = remaining.indexOf(button);
+    if (index < 0) {
+      const position = buttons.indexOf(button);
+      return buttons.slice(position + 1).find(available) ?? remaining[0];
+    }
+    return remaining[(index + direction + remaining.length) % remaining.length];
+  }
 
   function render() {
     progress.textContent = `${state.found} из ${task.level.required}`;
@@ -40,6 +64,11 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
     time.dataset.urgent = String(remaining <= urgentTimeMs);
     for (const button of buttons) {
       const answered = state.answered.includes(button.dataset.choice);
+      if (!motion) {
+        button.tabIndex = answered ? -1 : 0;
+        if (button === selected && !answered) button.dataset.selected = '';
+        else delete button.dataset.selected;
+      }
       button.setAttribute(
         'aria-disabled',
         String(answered || state.status !== selectionStatus.playing),
@@ -53,6 +82,7 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
           : '× Не подходит';
       }
     }
+    if (confirm) confirm.disabled = paused || !selected || !available(selected);
   }
   function stopTimer() {
     if (interval !== null) view.clearInterval(interval);
@@ -75,6 +105,29 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
       finish();
     } else render();
   }
+  function answer(button) {
+    if (paused || notified || !button) return;
+    // Check the actual deadline before accepting an answer, not just the last timer tick.
+    if (clock.remaining() <= 0) {
+      tick();
+      return;
+    }
+    const result = selectDoll(state, task, button.dataset.choice);
+    if (result.correct === null) return;
+    state = result.state;
+    motion?.settle(button.dataset.choice, result.correct);
+    const doll = task.dolls.find((item) => item.id === button.dataset.choice);
+    status.textContent = result.correct ? `${doll.name} подходит!` : selectionError(doll, task);
+    status.dataset.kind = result.correct ? 'success' : 'error';
+    if (!motion) {
+      selected = nextChoice(button);
+      if (state.status === selectionStatus.playing) focusChoice(selected);
+    }
+    render();
+    if (state.status === selectionStatus.won) finish();
+  }
+
+  confirm?.addEventListener('click', () => answer(selected), { signal: controller.signal });
   for (const button of buttons) {
     if (onScarfPreview) {
       button.addEventListener(
@@ -90,31 +143,49 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
         signal: controller.signal,
       });
     }
-    button.addEventListener(
-      'click',
-      () => {
-        if (paused || notified) return;
-        // Check the actual deadline before accepting an answer, not just the last timer tick.
-        if (clock.remaining() <= 0) {
-          tick();
-          return;
-        }
-        const answer = selectDoll(state, task, button.dataset.choice);
-        if (answer.correct === null) return;
-        state = answer.state;
-        motion?.settle(button.dataset.choice, answer.correct);
-        const doll = task.dolls.find((item) => item.id === button.dataset.choice);
-        status.textContent = answer.correct ? `${doll.name} подходит!` : selectionError(doll, task);
-        status.dataset.kind = answer.correct ? 'success' : 'error';
-        render();
-        if (state.status === selectionStatus.won) finish();
-      },
-      { signal: controller.signal },
-    );
+    if (motion) {
+      // Moving figures are caught by a mouse entering the figure; touch is a fallback.
+      button.addEventListener(
+        'pointerenter',
+        (event) => {
+          if (event.pointerType === 'mouse') answer(button);
+        },
+        { signal: controller.signal },
+      );
+      button.addEventListener('click', () => answer(button), { signal: controller.signal });
+    } else {
+      button.addEventListener(
+        'focus',
+        () => {
+          if (available(button)) {
+            selected = button;
+            render();
+          }
+        },
+        { signal: controller.signal },
+      );
+      button.addEventListener('click', () => focusChoice(button), { signal: controller.signal });
+    }
     button.addEventListener(
       'keydown',
       (event) => {
-        if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) answer(button);
+        }
+        if (
+          !motion &&
+          (event.key === 'Tab' ||
+            ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key))
+        ) {
+          event.preventDefault();
+          const reverse = event.shiftKey || event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+          focusChoice(nextChoice(button, reverse ? -1 : 1));
+        }
+        if (!motion && event.key === 'Escape') {
+          event.preventDefault();
+          confirm?.focus();
+        }
       },
       { signal: controller.signal },
     );
@@ -122,6 +193,7 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
   render();
   return {
     setPaused(value) {
+      const wasPaused = paused;
       if (value) {
         clock.pause();
         motion?.stop();
@@ -143,6 +215,7 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
       root.inert = paused;
       root.classList.toggle('matryoshka-paused', paused);
       render();
+      if (wasPaused && !paused && !motion) focusChoice(selected);
     },
     destroy() {
       controller.abort();
@@ -151,6 +224,8 @@ export function initializeSelection(root, task, onComplete, onScarfPreview) {
       motion?.destroy();
       for (const button of buttons) {
         delete button.dataset.answer;
+        delete button.dataset.selected;
+        button.removeAttribute('tabindex');
         button.querySelector('[data-choice-mark]').textContent = '';
       }
       root.inert = false;

@@ -54,6 +54,11 @@ export function SelectionGame({
           {moving ? 'Поймай нужную' : 'Найди матрёшек'} · {task.level.id} · {task.level.title}
         </p>
         <h3 id="selection-instruction">{task.instruction}</h3>
+        <p className="matryoshka-help">
+          {moving
+            ? 'Наведи курсор на подходящую матрёшку, чтобы поймать её. На сенсорном экране — коснись фигуры.'
+            : 'Tab или стрелки — выбрать матрёшку, Enter или пробел — подтвердить. Мышью выбери фигуру, затем нажми «Ответить». Escape — выйти из выбора.'}
+        </p>
         <div className="matryoshka-scoreboard">
           <p>
             Найдено <output data-selection-progress>0 из {task.level.required}</output>
@@ -75,7 +80,7 @@ export function SelectionGame({
           aria-atomic="true"
           data-selection-status
         >
-          Нажми на всех подходящих матрёшек.
+          {moving ? 'Поймай всех подходящих матрёшек.' : 'Выбери всех подходящих матрёшек.'}
         </p>
         {task.level.showScarfPreview && <ScarfPreview pattern={previewPattern} />}
       </div>
@@ -126,10 +131,11 @@ export function SelectionGame({
           </section>
         </div>
       )}
-      <p className="matryoshka-help">
-        С клавиатуры: Tab — выбрать фигуру, Enter или пробел — ответить. Уже отмеченные фигуры не
-        засчитываются повторно.
-      </p>
+      {!moving && (
+        <button className="matryoshka-button" type="button" data-selection-confirm>
+          Ответить
+        </button>
+      )}
     </div>
   );
 }

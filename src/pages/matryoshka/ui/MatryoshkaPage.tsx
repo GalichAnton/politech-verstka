@@ -153,6 +153,7 @@ export function MatryoshkaPage() {
   const [trainingResult, setResult] = useState<ExerciseResult | null>(null);
   const [campaign, dispatchCampaign] = useReducer(campaignReducer, null);
   const [trainingExercise, setExercise] = useState<ExerciseId>(trainingOrder.nest[0]!);
+  const [teacherMode, setTeacherMode] = useState(false);
   const [selectionTask, setSelectionTask] = useState<SelectionTask | null>(null);
   const [nestingTask, setNestingTask] = useState<NestingTask | null>(null);
   const previousTasks = useRef<Partial<Record<ExerciseId, string>>>({});
@@ -190,7 +191,7 @@ export function MatryoshkaPage() {
   }, [session.activeProfileId]);
 
   useEffect(() => {
-    headingRef.current?.focus();
+    if (screen !== 'game') headingRef.current?.focus();
   }, [screen]);
   useEffect(() => {
     if (screen !== 'game') return;
@@ -270,24 +271,37 @@ export function MatryoshkaPage() {
     navigate('savedResult');
   }
 
-  function startExercise() {
-    if (campaign && campaign.phase !== campaignPhase.lesson) return;
-    const previousSignature = previousTasks.current[exercise];
-    if (isNestingExercise(exercise)) {
-      const task = generateNestingTask(exercise, previousSignature);
-      previousTasks.current[exercise] = task.signature;
+  function prepareExercise(id: ExerciseId) {
+    const previousSignature = previousTasks.current[id];
+    if (isNestingExercise(id)) {
+      const task = generateNestingTask(id, previousSignature);
+      previousTasks.current[id] = task.signature;
       setNestingTask(task);
     } else {
-      const task = generateSelectionTask(exercise, previousSignature);
-      previousTasks.current[exercise] = task.signature;
+      const task = generateSelectionTask(id, previousSignature);
+      previousTasks.current[id] = task.signature;
       setSelectionTask(task);
     }
     setResult(null);
+    setPaused(false);
+    setConfirmExit(false);
+  }
+
+  function startTeacherExercise(id: ExerciseId) {
+    if (campaign) dispatchCampaign({ type: 'abandon', id: campaign.id });
+    setTeacherMode(true);
+    setExercise(id);
+    prepareExercise(id);
+    setScreen('game');
+  }
+
+  function startExercise() {
+    if (campaign && campaign.phase !== campaignPhase.lesson) return;
+    prepareExercise(exercise);
     if (campaign) {
       dispatchCampaign({ type: 'begin', id: campaign.id });
-      setPaused(false);
-      setConfirmExit(false);
-    } else navigate('game');
+    } else if (teacherMode) setScreen('game');
+    else navigate('game');
   }
 
   function startCampaign() {
@@ -338,6 +352,7 @@ export function MatryoshkaPage() {
     if (next === 'ranking') setSavedResults(readResults());
     if (next === 'menu') setSavedProgress(findProgress(session.activeProfileId, readResults()));
     if (campaign) dispatchCampaign({ type: 'abandon', id: campaign.id });
+    setTeacherMode(false);
     setPaused(false);
     setConfirmExit(false);
     setScreen(activeProfile || next === 'profile' ? next : 'profile');
@@ -396,25 +411,91 @@ export function MatryoshkaPage() {
 
   return (
     <>
-      <Link to="/practice">Все учебные работы</Link>
-      <PageIntro
-        title="Матрёшка"
-        description="Находи похожих, сравнивай размеры и собирай матрёшек одну в другую."
-      />
-      <div className="matryoshka-shell">
-        {progressNotice && (
+      {screen !== 'game' && !teacherMode && (
+        <>
+          <Link to="/practice">Все учебные работы</Link>
+          <PageIntro
+            title="Матрёшка"
+            description="Находи похожих, сравнивай размеры и собирай матрёшек одну в другую."
+          />
+        </>
+      )}
+      <div
+        className={`matryoshka-shell${screen === 'game' || teacherMode ? ' matryoshka-play-screen' : ''}${screen === 'game' ? ' matryoshka-active-game' : ''}`}
+      >
+        <div className="matryoshka-topbar">
+          <nav className="matryoshka-teacher" aria-label="Проверка преподавателем">
+            {teacherMode ? (
+              <>
+                <strong>Режим преподавателя</strong>
+                <div className="matryoshka-teacher-levels">
+                  {campaignOrder.map((id) => (
+                    <button
+                      className="matryoshka-button matryoshka-button-secondary"
+                      type="button"
+                      key={id}
+                      aria-current={id === exercise ? 'step' : undefined}
+                      title={
+                        isNestingExercise(id) ? nestingLevels[id].title : selectionLevels[id].title
+                      }
+                      onClick={() => startTeacherExercise(id)}
+                    >
+                      {id}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  className="matryoshka-text-button"
+                  type="button"
+                  onClick={() => navigate('menu')}
+                >
+                  Выйти из проверки
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  className="matryoshka-button matryoshka-button-secondary"
+                  type="button"
+                  onClick={() => startTeacherExercise(campaignOrder[0]!)}
+                >
+                  Режим преподавателя
+                </button>
+                <span>Быстрый доступ ко всем девяти заданиям</span>
+              </>
+            )}
+          </nav>
+          {screen === 'game' && (
+            <div className="matryoshka-actions">
+              <button
+                className="matryoshka-button matryoshka-button-secondary"
+                type="button"
+                disabled={paused}
+                onClick={() => setPaused(true)}
+              >
+                Пауза и правила
+              </button>
+              {!teacherMode && (
+                <button className="matryoshka-text-button" type="button" onClick={requestExit}>
+                  В меню
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+        {progressNotice && screen !== 'game' && (
           <p className="matryoshka-storage-note" role="status">
             {progressNotice}
           </p>
         )}
-        {session.storageStatus !== 'ready' && (
+        {session.storageStatus !== 'ready' && screen !== 'game' && (
           <p className="matryoshka-storage-note" role="status">
             {session.storageStatus === 'invalid'
               ? 'Сохранённые профили не удалось прочитать. Они останутся без изменений. Можно играть без сохранения нового имени.'
               : 'В этом браузере не удалось сохранить профиль. Можно играть, но после обновления новое имя может не сохраниться.'}
           </p>
         )}
-        {savedResults.storageStatus !== 'ready' && (
+        {savedResults.storageStatus !== 'ready' && screen !== 'game' && (
           <div className="matryoshka-storage-note" role="alert">
             <p>
               {savedResults.storageStatus === 'invalid'
@@ -430,12 +511,12 @@ export function MatryoshkaPage() {
             </button>
           </div>
         )}
-        {activeProfile && screen !== 'profile' && (
+        {activeProfile && screen !== 'profile' && screen !== 'game' && !teacherMode && (
           <div className="matryoshka-player-bar">
             <p>
               Игрок: <strong>{activeProfile.name}</strong>
             </p>
-            {screen !== 'game' && (!campaign || campaign.phase === campaignPhase.complete) && (
+            {(!campaign || campaign.phase === campaignPhase.complete) && (
               <button
                 className="matryoshka-text-button"
                 type="button"
@@ -677,14 +758,15 @@ export function MatryoshkaPage() {
                 отдельного задания доступен в тренировке.
               </li>
               <li>
-                В «Поймай нужную» фигуры свободно движутся по общему полю. После ответа они
-                останавливаются в области найденных или ошибочных ответов. Пауза останавливает
-                движение.
+                В «Поймай нужную» наведи курсор на подходящие фигуры, свободно движущиеся по полю.
+                На сенсорном экране коснись фигуры. После ответа они останавливаются в области
+                найденных или ошибочных ответов. Пауза останавливает движение.
               </li>
               <li>
-                В заданиях «Найди матрёшек» выбери всех по условию до окончания времени. Подходящие
-                фигуры отмечаются, за неподходящую добавляется одна ошибка. Повторный ответ на ту же
-                фигуру не засчитывается.
+                В заданиях «Найди матрёшек» перемещай выбор клавишей Tab или стрелками, подтверждай
+                Enter или пробелом. Мышью выбери фигуру и нажми «Ответить». Подходящие фигуры
+                отмечаются, за неподходящую добавляется одна ошибка. Повторный ответ на ту же фигуру
+                не засчитывается.
               </li>
               <li>
                 Когда указаны два признака, должны совпадать оба. За завершённое задание даётся до
@@ -704,7 +786,9 @@ export function MatryoshkaPage() {
                 Перетаскивай фигуру мышью или пальцем. Ещё можно нажать на переносимую матрёшку,
                 затем на принимающую.
               </li>
-              <li>С клавиатуры используй Tab и Enter или пробел. Escape отменяет выбор.</li>
+              <li>
+                В сборке с клавиатуры используй Tab и Enter или пробел. Escape отменяет выбор.
+              </li>
               <li>
                 Если отпустишь фигуру на фоне, она вернётся без ошибки. Попытка неверного вложения
                 добавит одну ошибку.
@@ -773,10 +857,10 @@ export function MatryoshkaPage() {
                 <p>{selectionLesson[selectionLevels[exercise].criterion]}</p>
                 {selectionLevels[exercise].travel && (
                   <p>
-                    Матрёшки движутся по всему полю и меняют направление у его границ. Нажми на
-                    подходящую матрёшку, чтобы поймать её. Пойманные фигуры остановятся в областях
-                    «Найденные» и «Не подходят». Пауза остановит время и движение; после неё фигуры
-                    продолжат с прежнего места.
+                    Матрёшки движутся по всему полю и меняют направление у его границ. Наведи курсор
+                    на подходящую матрёшку, чтобы поймать её. На сенсорном экране коснись фигуры.
+                    Пойманные фигуры остановятся в областях «Найденные» и «Не подходят». Пауза
+                    остановит время и движение; после неё фигуры продолжат с прежнего места.
                   </p>
                 )}
                 <p>
@@ -785,10 +869,13 @@ export function MatryoshkaPage() {
                   секунд, отсчёт начнётся после кнопки «
                   {campaign ? 'Начать задание' : 'Начать тренировку'}».
                 </p>
-                <p>
-                  Нажимай мышью, касанием или через Tab и Enter. За неверный выбор добавится одна
-                  ошибка. Можно поставить игру на паузу; она остановит время.
-                </p>
+                {!selectionLevels[exercise].travel && (
+                  <p>
+                    Tab или стрелки перемещают выбор между матрёшками, Enter или пробел подтверждают
+                    ответ. Мышью выбери фигуру и нажми «Ответить». Escape выводит из выбора.
+                  </p>
+                )}
+                <p>За неверный выбор добавится одна ошибка. Пауза остановит время.</p>
               </>
             )}
             <p className="matryoshka-small">
@@ -802,25 +889,31 @@ export function MatryoshkaPage() {
           </section>
         )}
 
-        {screen === 'game' && activeProfile && (
+        {screen === 'game' && (activeProfile || teacherMode) && (
           <>
-            <div className="matryoshka-actions">
-              <button
-                className="matryoshka-button matryoshka-button-secondary"
-                type="button"
-                disabled={paused}
-                onClick={() => setPaused(true)}
-              >
-                Пауза
-              </button>
-              <button className="matryoshka-text-button" type="button" onClick={requestExit}>
-                В меню
-              </button>
-            </div>
             {paused && (
               <section className="matryoshka-pause-panel" aria-label="Игра на паузе">
                 <h3>Игра на паузе</h3>
-                <p>Прогресс сохранён, время остановлено. Нажми «Продолжить», когда будешь готов.</p>
+                <p>
+                  <strong>
+                    {isNestingExercise(exercise)
+                      ? nestingTask?.instruction
+                      : selectionTask?.instruction}
+                  </strong>
+                </p>
+                <p>
+                  {isNestingExercise(exercise)
+                    ? nestingLesson[nestingLevels[exercise].criterion]
+                    : selectionLesson[selectionLevels[exercise].criterion]}
+                </p>
+                <p>
+                  {isNestingExercise(exercise)
+                    ? 'Перетаскивай матрёшек по размеру: маленькую в среднюю, среднюю в большую. За неверное вложение — одна ошибка.'
+                    : selectionLevels[exercise].travel
+                      ? 'Наведи курсор на подходящую фигуру. На сенсорном экране коснись её. За неверный ответ — одна ошибка.'
+                      : 'Tab или стрелки перемещают выбор, Enter или пробел подтверждают ответ. Мышью выбери фигуру и нажми «Ответить». За неверный ответ — одна ошибка.'}
+                </p>
+                <p>Время остановлено. Нажми «Продолжить», когда будешь готов.</p>
                 <button
                   className="matryoshka-button"
                   type="button"
@@ -890,7 +983,9 @@ export function MatryoshkaPage() {
             <p>
               {campaign
                 ? 'Результат задания учтён в общем счёте. Переиграть его можно будет отдельно в тренировке.'
-                : 'Это тренировка: результат не записывается в рейтинг. При повторе появится новый случайный вариант.'}
+                : teacherMode
+                  ? 'Режим преподавателя. Выберите любое задание на панели выше. Результат проверки не участвует в рейтинге.'
+                  : 'Это тренировка: результат не записывается в рейтинг. При повторе появится новый случайный вариант.'}
             </p>
             {finalResult && <ResultSaveNotice outcome={saveOutcome} onRetry={retrySave} />}
             <div className="matryoshka-actions">
@@ -914,7 +1009,7 @@ export function MatryoshkaPage() {
                   <button className="matryoshka-button" type="button" onClick={startExercise}>
                     Сыграть ещё раз
                   </button>
-                  {nextTraining && (
+                  {nextTraining && !teacherMode && (
                     <button
                       className="matryoshka-button matryoshka-button-secondary"
                       type="button"
@@ -923,13 +1018,15 @@ export function MatryoshkaPage() {
                       Следующее задание
                     </button>
                   )}
-                  <button
-                    className="matryoshka-button matryoshka-button-secondary"
-                    type="button"
-                    onClick={() => navigate('levels')}
-                  >
-                    К тренировкам
-                  </button>
+                  {!teacherMode && (
+                    <button
+                      className="matryoshka-button matryoshka-button-secondary"
+                      type="button"
+                      onClick={() => navigate('levels')}
+                    >
+                      К тренировкам
+                    </button>
+                  )}
                   <button
                     className="matryoshka-text-button"
                     type="button"

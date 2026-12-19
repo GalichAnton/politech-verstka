@@ -71,13 +71,13 @@ export const compactBoardBreakpointPx = 520;
 export const boardPaddingPx = 8;
 
 // Максимум колонок на поле вложения, даже если доступно больше места.
-export const maxBoardColumns = 3;
+export const maxBoardColumns = 5;
 
 // Минимальная ширина колонки и высота ряда на узком поле, в пикселях.
 export const compactLayout = { minColumnWidth: 156, rowHeight: 320 };
 
 // Минимальная ширина колонки и высота ряда на широком поле, в пикселях.
-export const regularLayout = { minColumnWidth: 174, rowHeight: 360 };
+export const regularLayout = { minColumnWidth: 174, rowHeight: 310 };
 
 // Справочники для генерации и отрисовки фигур
 

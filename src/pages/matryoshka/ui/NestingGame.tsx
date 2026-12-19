@@ -41,6 +41,10 @@ export function NestingGame({
           Собери матрёшку · {task.level.id} · {task.level.title}
         </p>
         <h3 id="matryoshka-instructions">{task.instruction}</h3>
+        <p className="matryoshka-help">
+          Перетащи меньшую матрёшку в следующую по размеру, затем собранную — в большую. Можно также
+          выбрать источник и цель двумя нажатиями.
+        </p>
         <div className="matryoshka-scoreboard">
           <p>
             Вложено <output data-progress>0 из {task.solution.length - 1}</output>
@@ -101,10 +105,6 @@ export function NestingGame({
       </div>
       <p className="matryoshka-contents">
         Внутри цепочки: <span data-contents>—</span>
-      </p>
-      <p className="matryoshka-help">
-        Перетащи фигуру или нажми сначала на переносимую, затем на принимающую. С клавиатуры: Tab —
-        выбрать, Enter или пробел — нажать, Escape — отменить. Во время анимации время остановлено.
       </p>
     </div>
   );

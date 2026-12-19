@@ -470,3 +470,120 @@ button.matryoshka-menu-card:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.matryoshka-teacher {
+  align-items: center;
+  background: var(--color-tint);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.matryoshka-teacher-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.matryoshka-teacher .matryoshka-button,
+.matryoshka-teacher .matryoshka-text-button {
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+}
+
+.matryoshka-teacher [aria-current='step'] {
+  background: var(--color-accent);
+  color: white;
+  font-weight: 700;
+}
+
+body:has(.matryoshka-play-screen) {
+  overflow: hidden;
+}
+
+body:has(.matryoshka-play-screen) :is(header, footer, a[href='#main-content']) {
+  visibility: hidden;
+}
+
+.matryoshka-play-screen {
+  background: var(--color-background);
+  inset: 0;
+  margin: 0;
+  overflow: auto;
+  padding: 0.625rem max(0.75rem, calc((100% - 78rem) / 2));
+  position: fixed;
+  z-index: 100;
+}
+
+.matryoshka-active-game .matryoshka-screen-heading {
+  display: none;
+}
+
+.matryoshka-play-screen .matryoshka-topbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.matryoshka-play-screen .matryoshka-teacher {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.matryoshka-play-screen .matryoshka-actions {
+  gap: 1rem;
+}
+
+.matryoshka-play-screen .matryoshka-actions button {
+  min-height: 36px;
+  padding-block: 0.25rem;
+}
+
+.matryoshka-play-screen .matryoshka-campaign-progress {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0.75rem;
+}
+
+.matryoshka-play-screen .matryoshka-campaign-progress progress {
+  flex: 1 1 6rem;
+  margin: 0;
+  max-width: 10rem;
+}
+
+.matryoshka-play-screen :is(.matryoshka-game, .matryoshka-selection-game) {
+  margin-top: 0.375rem;
+}
+
+.matryoshka-play-screen :is(.matryoshka-nesting-hud, .matryoshka-selection-hud) {
+  padding: 0;
+  position: static;
+}
+
+.matryoshka-play-screen :is(.matryoshka-nesting-hud, .matryoshka-selection-hud) h3 {
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  margin: 0.125rem 0;
+}
+
+.matryoshka-play-screen .matryoshka-help {
+  margin: 0.25rem 0 0.375rem;
+}
+
+.matryoshka-play-screen .matryoshka-status {
+  margin: 0.375rem 0;
+  min-height: 0;
+  padding: 0.375rem 0.75rem;
+}
+
+.matryoshka-play-screen .matryoshka-contents {
+  margin: 0.5rem 0;
+}
