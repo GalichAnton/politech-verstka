@@ -1,0 +1,3 @@
+allowBuilds:
+  # Sass compiles once during the build. No native file watcher is needed.
+  '@parcel/watcher': false
