@@ -6,8 +6,6 @@ import { initializeSelection } from '../model/selection-controller.js';
 import { DollPicture } from './DollPicture';
 import { ScarfPreview } from './ScarfPreview';
 
-import './selection.css';
-
 type SelectionController = ReturnType<typeof initializeSelection>;
 
 export function SelectionGame({

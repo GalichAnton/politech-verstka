@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 
+import { matryoshkaUrl } from '@shared/config/matryoshka';
 import { PageIntro } from '@shared/ui/page-intro';
 
 import styles from './PracticePage.module.css';
@@ -38,7 +39,7 @@ export function PracticePage() {
       </ul>
       <h2>Курсовая работа</h2>
       <p>
-        <Link to="/matryoshka">Матрёшка — курсовая работа</Link>
+        <a href={matryoshkaUrl}>Матрёшка — курсовая работа</a>
       </p>
       <p>
         <Link to="/">Вернуться к городскому гиду →</Link>

@@ -4,6 +4,7 @@ import { Outlet, useLocation } from 'react-router';
 import { SiteFooter } from '@widgets/site-footer';
 import { SiteHeader } from '@widgets/site-header';
 
+import { matryoshkaUrl } from '@shared/config/matryoshka';
 import { Container } from '@shared/ui/container';
 
 import styles from './AppLayout.module.css';
@@ -13,7 +14,7 @@ const navigation = [
   { label: 'О городе', to: '/about' },
   { label: 'Места и прогулки', to: '/places' },
   { label: 'Практикум', to: '/practice' },
-  { label: 'Матрёшка', to: '/matryoshka' },
+  { label: 'Матрёшка', href: matryoshkaUrl },
 ];
 
 const pageTitles: Record<string, string> = {

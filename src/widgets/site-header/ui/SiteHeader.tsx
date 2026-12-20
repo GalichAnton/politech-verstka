@@ -6,7 +6,7 @@ import { Logo } from '@shared/ui/logo';
 import styles from './SiteHeader.module.css';
 
 type SiteHeaderProps = {
-  navigation: ReadonlyArray<{ label: string; to: string }>;
+  navigation: ReadonlyArray<{ label: string; to: string } | { label: string; href: string }>;
 };
 
 export function SiteHeader({ navigation }: SiteHeaderProps) {
@@ -19,11 +19,17 @@ export function SiteHeader({ navigation }: SiteHeaderProps) {
           </Link>
           <nav aria-label="Основная навигация">
             <ul className={styles.navigation}>
-              {navigation.map(({ label, to }) => (
-                <li key={to}>
-                  <NavLink className={styles.link} end={to === '/'} to={to}>
-                    {label}
-                  </NavLink>
+              {navigation.map((item) => (
+                <li key={item.label}>
+                  {'href' in item ? (
+                    <a className={styles.link} href={item.href}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <NavLink className={styles.link} end={item.to === '/'} to={item.to}>
+                      {item.label}
+                    </NavLink>
+                  )}
                 </li>
               ))}
             </ul>

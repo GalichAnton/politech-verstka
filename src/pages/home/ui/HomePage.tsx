@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 
 import { CityPhoto, cityPhotos, citySources, cityTimeline } from '@entities/city';
 
+import { matryoshkaUrl } from '@shared/config/matryoshka';
+
 import styles from './HomePage.module.css';
 
 export function HomePage() {
@@ -100,9 +102,9 @@ export function HomePage() {
             размеру. Девять заданий, отдельные тренировки и локальный рейтинг.
           </p>
         </div>
-        <Link className={styles.button} to="/matryoshka">
+        <a className={styles.button} href={matryoshkaUrl}>
           Играть в Матрёшку
-        </Link>
+        </a>
       </section>
 
       <aside className={styles.note}>

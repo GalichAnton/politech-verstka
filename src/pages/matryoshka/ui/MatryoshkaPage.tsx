@@ -1,7 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import { Link } from 'react-router';
-
-import { PageIntro } from '@shared/ui/page-intro';
+import { type ReactNode, useCallback, useEffect, useReducer, useRef, useState } from 'react';
 
 import { formatActiveTime } from '../model/active-clock.js';
 import type { Campaign, ExerciseId, ExerciseResult } from '../model/campaign.js';
@@ -59,9 +56,6 @@ import { NestingGame } from './NestingGame';
 import { ResultCelebration } from './ResultCelebration';
 import { ResultSaveNotice } from './ResultSaveNotice';
 import { SelectionGame } from './SelectionGame';
-
-import './matryoshka.css';
-import './shell.css';
 
 type Screen =
   | 'profile'
@@ -135,7 +129,13 @@ function ExitDialog({
   );
 }
 
-export function MatryoshkaPage() {
+export function MatryoshkaPage({
+  intro,
+  welcomeArt,
+}: {
+  intro: ReactNode;
+  welcomeArt?: ReactNode;
+}) {
   const [session, setSession] = useState<ProfileSession>(() => readProfileSession());
   const [navigationScreen, setScreen] = useState<Screen>(() =>
     session.activeProfileId ? 'menu' : 'profile',
@@ -411,15 +411,7 @@ export function MatryoshkaPage() {
 
   return (
     <>
-      {screen !== 'game' && !teacherMode && (
-        <>
-          <Link to="/practice">Все учебные работы</Link>
-          <PageIntro
-            title="Матрёшка"
-            description="Находи похожих, сравнивай размеры и собирай матрёшек одну в другую."
-          />
-        </>
-      )}
+      {screen !== 'game' && !teacherMode && intro}
       <div
         className={`matryoshka-shell${screen === 'game' || teacherMode ? ' matryoshka-play-screen' : ''}${screen === 'game' ? ' matryoshka-active-game' : ''}`}
       >
@@ -689,7 +681,7 @@ export function MatryoshkaPage() {
               )}
             </div>
             <div className="matryoshka-welcome-art" aria-hidden="true">
-              <DollPicture />
+              {welcomeArt ?? <DollPicture />}
             </div>
           </section>
         )}

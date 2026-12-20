@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-matryoshka.mjs",
     "preview": "vite preview",
     "test:matryoshka": "node --test tests/matryoshka.test.js tests/matryoshka-profiles.test.js tests/matryoshka-selection.test.js tests/matryoshka-campaign.test.js tests/matryoshka-results.test.js",
     "typecheck": "tsc -b",
@@ -40,6 +40,7 @@
     "eslint-plugin-simple-import-sort": "14.0.0",
     "globals": "17.13.0",
     "prettier": "3.9.9",
+    "sass": "1.97.3",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0",
     "stylelint-order": "8.1.1",
